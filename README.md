@@ -43,3 +43,5 @@ holds programs whose output comes from the usual compiler (`NAME.expected`), and
 3. Decide between PyPy and our own compiler when these run, with a test of the translator of PyPy.
 
 Rules that all languages share: [fortseed](https://github.com/lazy-fortran/fortseed#rules-for-all-of-them). MIT licence.
+
+Python is a trademark of the Python Software Foundation. This project is independent of the owner and not endorsed by it.
