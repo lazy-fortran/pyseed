@@ -1,6 +1,6 @@
 # Fetches fortseed at a fixed commit and uses its rules. Until Py1 exists, CPython runs Py2 first.
 #   make -j4 test                 ARCH=riscv64 or ARCH=aarch64 for another processor, with qemu-user
-FORTSEED_COMMIT := c98d8de463be337dd1a09af247b04b2d27b01b84
+FORTSEED_COMMIT := 87eb15e18eb1d1776961c16da395f44a25553b8d
 FORTSEED ?= build/fortseed-$(FORTSEED_COMMIT)
 STAGE := py2
 SOURCES := py2.py
