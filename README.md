@@ -5,10 +5,9 @@ A Python compiler that builds itself from a few bytes, without C.
 | Step | Written in | Translates | State |
 |---|---|---|---|
 | [fortseed](https://github.com/lazy-fortran/fortseed): seed, A1, A2, F0 | bytes, assembly | the Fortran of F0 | runs on three processors |
-| Py1 | Fortran of F0 | the Python of `py2.py` | after C1 and G1 |
+| Py1 | Fortran of F0 | the Python of `py2.py` | next |
 | Py2, [py2.py](py2.py) | Python with types, 8,100 tokens | a subset of Python, itself | runs, translates itself |
-| Py3 … | Python | more of Python | open |
-| PyPy, downloaded, or a compiler of our own | Python | Python | to be decided |
+| Py3, the command `python` | the Python of Py2 | all of Python | planned |
 
 CPython is written in C. [PyPy](https://doc.pypy.org/en/latest/build.html) is a Python in Python, but its translator is written in Python 2 and
 [writes C](https://rpython.readthedocs.io/en/latest/translation.html).
@@ -18,13 +17,17 @@ CPython is written in C. [PyPy](https://doc.pypy.org/en/latest/build.html) is a 
 It knows `int`, `bool`, `bytes` as an argument, lists and byte arrays of constant length, functions with types, `if`, `while` and `for` over a range. It is stricter than Python: a variable without a value is rejected, an
 index outside of its list and an `int` with more than 32 bits stop the program. It has no classes, dictionaries, growing lists or exceptions.
 
-## The two ways to all of Python
+## All of Python
 
-| | PyPy | our own compiler |
-|---|---|---|
-| to write | a Python 2 that runs the translator, a back end that writes A2 instead of C | a compiler and the types of Python with their library |
-| result | complete and fast | small, grows by need |
-| cost | the translation takes 20 minutes on a fast computer with 64 bits and at least 6 GB of memory | the library modules that CPython has in C |
+The aim is a complete `python` of our own, written in the Python of Py2.
+
+| Other way | Reason against it |
+|---|---|
+| CPython | written in C. [cseed](https://github.com/lazy-fortran/cseed#lua-python-and-other-programs-in-c) builds it with `make python` |
+| PyPy | its translator needs Python 2 and writes C |
+| RustPython | would need Rust in the place of C |
+
+The part of the standard library that is written in Python is downloaded from CPython with a fixed hash and keeps the licence of the Python Software Foundation. The modules that CPython has in C are written here.
 
 ## Run it
 
@@ -39,8 +42,12 @@ holds programs whose output comes from the usual compiler (`NAME.expected`), and
 ## Plan
 
 1. Py1 in the Fortran of F0, for exactly the Python of `py2.py`.
-2. The next files: texts, growing lists, classes, dictionaries, exceptions, integers of any length, real numbers.
-3. Decide between PyPy and our own compiler when these run, with a test of the translator of PyPy.
+2. Py2 learns what an interpreter needs: memory, real numbers and calls of the system, as L2 of [luaseed](https://github.com/lazy-fortran/luaseed) has them.
+3. Py3, the command `python`: texts, growing lists, dictionaries, classes, exceptions, generators, integers of any length, real numbers, modules.
+4. The modules that CPython has in C, then the tests of CPython, which are downloaded too.
+5. One file for each operating system and a list `steps` for FortOS.
+
+The [plan for all languages](https://github.com/lazy-fortran/fortseed/blob/main/docs/plan.md) puts this last, after Lua, C, Pascal and Ada.
 
 Rules that all languages share: [fortseed](https://github.com/lazy-fortran/fortseed#rules-for-all-of-them).
 
