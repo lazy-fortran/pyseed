@@ -42,6 +42,18 @@ holds programs whose output comes from the usual compiler (`NAME.expected`), and
 2. The next files: texts, growing lists, classes, dictionaries, exceptions, integers of any length, real numbers.
 3. Decide between PyPy and our own compiler when these run, with a test of the translator of PyPy.
 
-Rules that all languages share: [fortseed](https://github.com/lazy-fortran/fortseed#rules-for-all-of-them). MIT licence.
+Rules that all languages share: [fortseed](https://github.com/lazy-fortran/fortseed#rules-for-all-of-them).
+
+Licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), under which contributions to Python are made, as you like (`MIT OR Apache-2.0`).
 
 Python is a trademark of the Python Software Foundation. This project is independent of the owner and not endorsed by it.
+
+## No warranty, no liability
+
+This applies whichever licence you choose, and in addition to its own terms:
+
+- Everything here is provided free of charge and as it is, without warranty of any kind, whether express or implied. That includes fitness for a purpose, freedom from errors, security and the rights of others.
+- As far as the law permits, the authors and contributors are not liable for any damage, direct or indirect, that arises from this software, from its use, from programs made with it, or from the fact that it
+  cannot be used. That includes lost data, lost profit, interrupted work, damaged devices and gaps in security.
+- Nobody is obliged to give support, corrections or updates.
+- You use it at your own risk and check yourself whether it suits your purpose. It is not made for uses where an error could endanger people, property or the environment.
