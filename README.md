@@ -44,7 +44,7 @@ holds programs whose output comes from the usual compiler (`NAME.expected`), and
 
 Rules that all languages share: [fortseed](https://github.com/lazy-fortran/fortseed#rules-for-all-of-them).
 
-Licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), under which contributions to Python are made, as you like (`MIT OR Apache-2.0`).
+Licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), under which contributions to Python are made, as you like (`MIT OR Apache-2.0`). MIT applies unless you choose the other one.
 
 Python is a trademark of the Python Software Foundation. This project is independent of the owner and not endorsed by it.
 
