@@ -1,0 +1,35 @@
+name = "pyseed"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+description = "Tests of the Python compiler from the seed. sh bootstrap.sh builds it, and the test calls it"
+
+[build]
+auto-executables = false
+auto-tests = false
+auto-examples = false
+
+[dependencies]
+fortseed = { git = "https://github.com/lazy-fortran/fortseed.git", rev = "364e948ca0685896377d4cafeda76b985492fe1b" }
+
+[[test]]
+name = "stage_2"
+source-dir = "test"
+main = "stage_2.f90"
+
+# fo reuses a passed test only while these stay the same
+[[extra.fo.inputs]]
+path = "bootstrap.sh"
+kind = "file"
+role = "test-fixture"
+[[extra.fo.inputs]]
+path = "py2.py"
+kind = "file"
+role = "test-fixture"
+[[extra.fo.inputs]]
+path = "host.py"
+kind = "file"
+role = "test-fixture"
+[[extra.fo.inputs]]
+path = "tests"
+kind = "directory"
+role = "test-fixture"
