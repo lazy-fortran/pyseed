@@ -23,7 +23,7 @@ The aim is a complete `python` of our own, written in the Python of Py2.
 
 | Other way | Reason against it |
 |---|---|
-| CPython | written in C. [cseed](https://github.com/lazy-fortran/cseed#lua-python-and-other-programs-in-c) builds it with `make python` |
+| CPython | written in C. [cseed](https://github.com/lazy-fortran/cseed#lua-python-and-other-programs-in-c) builds it with `sh bootstrap.sh python` |
 | PyPy | its translator needs Python 2 and writes C |
 | RustPython | would need Rust in the place of C |
 
@@ -32,12 +32,13 @@ The part of the standard library that is written in Python is downloaded from CP
 ## Run it
 
 ```sh
-make -j4 test                 # for this computer: x86-64, ARM64 (aarch64) or RISC-V (riscv64)
-make -j4 test ARCH=riscv64    # for another processor, with qemu-user
+sh bootstrap.sh            # Py2 for this computer: x86-64, ARM64 (aarch64) or RISC-V (riscv64), into build/x86_64
+sh bootstrap.sh riscv64    # for another processor, with qemu-user
+fo test                    # tests this processor and all others that qemu-user runs here
 ```
 
-The Makefile downloads [fortseed](https://github.com/lazy-fortran/fortseed) at a fixed commit. CPython builds Py2 until Py1 exists. Py2 then translates itself and has to write the same bytes. `tests/`
-holds programs whose output comes from the usual compiler (`NAME.expected`), and programs that must be rejected or stopped.
+`bootstrap.sh` downloads [fortseed](https://github.com/lazy-fortran/fortseed) at the commit in `fpm.toml`. CPython builds Py2 until Py1 exists. Py2 then translates itself and has to write the same bytes. `tests/`
+holds programs whose output comes from the usual compiler (`NAME.expected`), and programs that must be rejected or stopped. The tests are written in Fortran and run with [fo](https://github.com/lazy-fortran/fo) or fpm.
 
 ## Plan
 
